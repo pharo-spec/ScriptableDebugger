@@ -762,7 +762,7 @@ SindarinDebuggerTest >> testMoveToNodeRaisesErrorWhenNodeIsNotIdenticalToANodeIn
 		stepOver.
 	oldNode := sdbg node.
 	self
-		should: [ sdbg moveToNode: (RBLiteralValueNode value: 1) ]
+		should: [ sdbg moveToNode: (OCLiteralValueNode value: 1) ]
 		raise: NodeNotInASTError;
 		assert: sdbg node equals: oldNode
 ]
@@ -788,7 +788,7 @@ SindarinDebuggerTest >> testMoveToNodeRaisesErrorWhenNodeIsNotInMethod [
 		stepOver.
 	oldNode := sdbg node.
 	self
-		should: [ sdbg moveToNode: (RBLiteralValueNode value: 2) ]
+		should: [ sdbg moveToNode: (OCLiteralValueNode value: 2) ]
 		raise: NodeNotInASTError;
 		assert: sdbg node equals: oldNode
 ]
@@ -934,7 +934,7 @@ SindarinDebuggerTest >> testMoveToNodeWhenFromNonInlinedEmbeddedBlockToNodeThatI
 	oldContext := sdbg context.
 
 	self
-		should: [ sdbg moveToNode: (RBLiteralValueNode value: 1) ]
+		should: [ sdbg moveToNode: (OCLiteralValueNode value: 1) ]
 		raise: NodeNotInASTError.
 	"We jump to node in home context of embedded block"
 	self assert: sdbg node identicalTo: oldNode.
@@ -1853,7 +1853,7 @@ SindarinDebuggerTest >> testStatementNodeContainingReturnsStatementNodeThatConta
 
 	"1 is in the tree but it should return its parent only if we provide the exact literal node"
 	self
-		should: [ sdbg statementNodeContaining: (RBLiteralNode value: 1) ]
+		should: [ sdbg statementNodeContaining: (OCLiteralNode value: 1) ]
 		raise: NodeNotInASTError
 ]
 
@@ -1865,7 +1865,7 @@ SindarinDebuggerTest >> testStatementNodeContainingWhenNodeIsNotInAST [
 	sdbg step.
 
 	self
-		should: [ sdbg statementNodeContaining: (RBLiteralNode value: 2) ]
+		should: [ sdbg statementNodeContaining: (OCLiteralNode value: 2) ]
 		raise: NodeNotInASTError
 ]
 
